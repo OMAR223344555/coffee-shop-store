@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بُن وحكاية | متجر قهوة مختصة (نموذج متجر إلكتروني)</title>
+<meta name="description" content="نموذج متجر إلكتروني عربي لقهوة مختصة: تصفية المنتجات، بحث، سلة مشتريات وإتمام طلب.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--br:#3b2a20;--cr:#f7f1e8;--ac:#c8742c;--ac2:#a35a1c;--tx:#2a1f18;--mu:#7a6a5d}
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--cr);color:var(--tx);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(247,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e8dccb}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-size:1.5rem;font-weight:800;color:var(--br)}.logo span{color:var(--ac)}
+.cartbtn{position:relative;background:var(--br);color:#fff;border:0;border-radius:12px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
+.cartbtn b{position:absolute;top:-8px;left:-8px;background:var(--ac);border-radius:50%;min-width:22px;height:22px;font-size:.78rem;display:grid;place-items:center}
+.hero{background:radial-gradient(circle at 80% 20%,#5a3d2c,var(--br));color:#fff;padding:84px 0 96px;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:3rem;line-height:1.3;font-weight:800}.hero h1 em{color:#f2b27a;font-style:normal}
+.hero p{margin:16px 0 28px;color:#e8d9c8;max-width:480px}
+.btn{display:inline-block;background:var(--ac);color:#fff;padding:12px 28px;border-radius:12px;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{background:var(--ac2)}
+.cup{font-size:11rem;text-align:center;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4));animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-44px;position:relative}
+.feat div{background:#fff;border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(59,42,32,.1);display:flex;gap:14px;align-items:center}
+.feat i{font-style:normal;font-size:2rem}.feat small{color:var(--mu);display:block}
+section{padding:64px 0}
+h2{font-size:2rem;color:var(--br);margin-bottom:6px}.sub{color:var(--mu);margin-bottom:26px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.chip{border:1px solid #d9c9b4;background:#fff;border-radius:99px;padding:7px 18px;font:inherit;cursor:pointer}
+.chip.on{background:var(--br);color:#fff;border-color:var(--br)}
+#q{flex:1;min-width:200px;padding:10px 16px;border:1px solid #d9c9b4;border-radius:12px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(59,42,32,.08);transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(59,42,32,.16)}
+.img{height:170px;display:grid;place-items:center;font-size:4.4rem}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tag{font-size:.78rem;color:var(--ac2);font-weight:700}
+.body h3{font-size:1.1rem}.body p{color:var(--mu);font-size:.9rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:800;font-size:1.15rem;color:var(--br)}
+.add{background:var(--br);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer}
+.add:hover{background:var(--ac)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:40px}
+.story{background:#fff}.story .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story .big{font-size:8rem;text-align:center;background:var(--cr);border-radius:28px;padding:30px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:20px}
+.steps div{background:var(--cr);border-radius:14px;padding:18px}.steps b{color:var(--ac);font-size:1.6rem}
+footer{background:var(--br);color:#d8c6b2;text-align:center;padding:28px 0;font-size:.9rem}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;z-index:30}
+#dr{position:fixed;top:0;bottom:0;left:0;width:min(420px,100%);background:#fff;z-index:31;transform:translateX(-102%);transition:.3s;display:flex;flex-direction:column}
+body.open #ov{opacity:1;pointer-events:auto}body.open #dr{transform:none}
+#dr header{position:static;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;background:#fff}
+#items{flex:1;overflow:auto;padding:0 20px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.it .e{font-size:2rem;width:52px;height:52px;display:grid;place-items:center;border-radius:12px;background:var(--cr)}
+.it div.i{flex:1}.q{display:flex;gap:8px;align-items:center;margin-top:4px}
+.q button{width:26px;height:26px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.tot{padding:18px 20px;border-top:1px solid #eee}
+.tot .r{display:flex;justify-content:space-between;margin-bottom:6px}
+#co{display:none;padding:0 20px 14px;gap:10px;flex-direction:column}
+#co input{padding:10px 12px;border:1px solid #d9c9b4;border-radius:10px;font:inherit}
+.done{display:none;background:#e3f6ea;color:#176a37;padding:14px;border-radius:12px;margin:14px 20px}
+@media(max-width:800px){.hero .w,.story .w{grid-template-columns:1fr}.cup{font-size:7rem}.hero h1{font-size:2.1rem}.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w nav"><a class="logo" href="#">بُن <span>وحكاية</span></a>
+<button class="cartbtn" id="open">🛒 السلة <b id="cnt">0</b></button></div></header>
+
+<div class="hero"><div class="w"><div>
+<h1>قهوة مختصة تُحمَّص <em>طازجة</em> وتصلك لباب بيتك</h1>
+<p>حبوب مختارة من أفضل المزارع، تحميص صغير الدفعات، وتغليف يحفظ النكهة. اطلب الآن واستمتع بفنجان مختلف.</p>
+<a class="btn" href="#shop">تسوّق الآن</a></div><div class="cup">☕</div></div></div>
+
+<div class="w feat">
+<div><i>🚚</i><span><b>شحن سريع</b><small>خلال 2 إلى 4 أيام عمل</small></span></div>
+<div><i>🔥</i><span><b>تحميص طازج</b><small>على حسب طلبك</small></span></div>
+<div><i>↩️</i><span><b>ضمان الجودة</b><small>استبدال لو المنتج مش مرضي</small></span></div></div>
+
+<section id="shop"><div class="w">
+<h2>منتجاتنا</h2><p class="sub">اختر من بين حبوب القهوة والأدوات والهدايا.</p>
+<div class="tools"><input id="q" placeholder="ابحث عن منتج...">
+<div id="chips"></div></div>
+<div class="grid" id="grid"></div></div></section>
+
+<section class="story"><div class="w"><div class="big">🌱</div><div>
+<h2>من المزرعة للفنجان</h2><p>نختار الحبوب مباشرة، نحمّصها على دفعات صغيرة، ونشحنها خلال أيام من التحميص. كل منتج هنا مكتوب له درجة التحميص والنكهات.</p>
+<div class="steps"><div><b>1</b><br>اختيار الحبوب</div><div><b>2</b><br>التحميص</div><div><b>3</b><br>التغليف</div><div><b>4</b><br>التوصيل</div></div></div></div></section>
+
+<footer>نموذج متجر إلكتروني، تصميم وتطوير عمر محمد. المنتجات والأسعار أمثلة توضيحية ولا يتم أي دفع فعلي.</footer>
+
+<div id="ov"></div>
+<aside id="dr"><header><h3>سلة المشتريات</h3><button class="add" id="close">إغلاق ✕</button></header>
+<div id="items"></div>
+<div class="done" id="done"></div>
+<form id="co"><input name="n" placeholder="الاسم" required><input name="p" placeholder="رقم الموبايل" required pattern="[0-9+ ]{10,15}"><input name="a" placeholder="العنوان" required><button class="btn">تأكيد الطلب</button></form>
+<div class="tot"><div class="r"><span>المجموع</span><b id="sum">0 جنيه</b></div><div class="r"><span>الشحن</span><b id="ship">0</b></div><button class="btn" id="go" style="width:100%">إتمام الطلب</button></div></aside>
+
+<script>
+var P=[
+{id:1,n:"إثيوبيا يرجاشيف",c:"حبوب",e:"🫘",p:420,d:"نكهات زهرية وحمضيات، تحميص فاتح.",bg:"#f3dcc4"},
+{id:2,n:"كولومبيا سوبريمو",c:"حبوب",e:"🫘",p:360,d:"شوكولاتة وكراميل، تحميص متوسط.",bg:"#e8cdb0"},
+{id:3,n:"برازيل سانتوس",c:"حبوب",e:"🫘",p:310,d:"مكسرات وجسم ثقيل، مناسب للإسبريسو.",bg:"#dfc0a0"},
+{id:4,n:"خلطة البيت",c:"حبوب",e:"☕",p:290,d:"خلطة متوازنة للاستخدام اليومي.",bg:"#ecd5bb"},
+{id:5,n:"مطحنة يدوية",c:"أدوات",e:"⚙️",p:950,d:"شفرات سيراميك وضبط دقيق للطحن.",bg:"#dde3e6"},
+{id:6,n:"V60 دريبر",c:"أدوات",e:"🫗",p:520,d:"لتحضير القهوة المقطرة بسهولة.",bg:"#e3e6dc"},
+{id:7,n:"ميزان دقيق",c:"أدوات",e:"⚖️",p:680,d:"دقة 0.1 جرام مع مؤقت.",bg:"#e6e0dc"},
+{id:8,n:"كوب سيراميك",c:"هدايا",e:"🍵",p:180,d:"كوب أنيق بسعة 300 مل.",bg:"#f1e0d6"},
+{id:9,n:"علبة هدايا",c:"هدايا",e:"🎁",p:640,d:"بن مختار مع كوب وبطاقة إهداء.",bg:"#f4dcdc"}];
+var cart=JSON.parse(localStorage.getItem("cart")||"{}"),cat="الكل";
+var $=function(i){return document.getElementById(i)};
+function money(n){return n.toLocaleString("ar-EG")+" جنيه"}
+function chips(){var cs=["الكل","حبوب","أدوات","هدايا"];$("chips").innerHTML=cs.map(function(c){return '<button class="chip'+(c==cat?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join(" ")}
+function render(){var q=$("q").value.trim();var l=P.filter(function(p){return(cat=="الكل"||p.c==cat)&&p.n.indexOf(q)>-1});
+$("grid").innerHTML=l.length?l.map(function(p){return '<div class="card"><div class="img" style="background:'+p.bg+'">'+p.e+'</div><div class="body"><span class="tag">'+p.c+'</span><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="row"><span class="price">'+money(p.p)+'</span><button class="add" data-id="'+p.id+'">أضف للسلة</button></div></div></div>'}).join(""):'<div class="empty">لا توجد نتائج</div>'}
+function save(){localStorage.setItem("cart",JSON.stringify(cart));draw()}
+function draw(){var ids=Object.keys(cart),sum=0,n=0;
+$("items").innerHTML=ids.length?ids.map(function(i){var p=P.filter(function(x){return x.id==i})[0],q=cart[i];sum+=p.p*q;n+=q;return '<div class="it"><div class="e">'+p.e+'</div><div class="i"><b>'+p.n+'</b><div>'+money(p.p)+'</div><div class="q"><button data-m="'+i+'">−</button><span>'+q+'</span><button data-a="'+i+'">+</button></div></div></div>'}).join(""):'<p style="padding:30px 0;color:#7a6a5d;text-align:center">السلة فارغة</p>';
+var sh=sum>0&&sum<800?60:0;$("sum").textContent=money(sum+sh);$("ship").textContent=sum==0?"0":sh?money(sh):"مجاني";$("cnt").textContent=n;$("go").style.display=ids.length?"block":"none"}
+document.addEventListener("click",function(e){var t=e.target;
+if(t.dataset.c){cat=t.dataset.c;chips();render()}
+if(t.dataset.id){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;save();document.body.classList.add("open")}
+if(t.dataset.a){cart[t.dataset.a]++;save()}
+if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];save()}
+if(t.id=="ov"||t.id=="close")document.body.classList.remove("open")});
+$("open").onclick=function(){document.body.classList.add("open")};
+$("q").oninput=render;
+$("go").onclick=function(){$("co").style.display="flex";$("go").style.display="none"};
+$("co").onsubmit=function(e){e.preventDefault();var d=$("done");d.textContent="تم استلام طلبك يا "+e.target.n.value+". سنتواصل معك لتأكيد الشحن.";d.style.display="block";cart={};save();e.target.reset();$("co").style.display="none"};
+chips();render();draw();
+</script>
+</body>
+</html>
